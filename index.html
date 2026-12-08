@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoanVho Indie | Góc giải trí</title>
+  <meta name="description" content="HoanVho Indie — góc giải trí nhỏ với âm nhạc, trò chơi và chuyện vui.">
+  <meta name="theme-color" content="#f3ecdd">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <header class="top">
+    <div class="wrap top__bar">
+      <a href="#top" class="brand"><img src="favicon.svg" alt="" width="40" height="40">HoanVho <em>Indie</em></a>
+      <nav class="nav" aria-label="Chính">
+        <a href="#nghe">Nghe</a>
+        <a href="#goi-y">Gợi ý</a>
+        <a href="#so-tay">Sổ tay</a>
+        <a href="#choi">Chơi</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="nghe">
+      <div class="hero__text">
+        <p class="kicker">Mặt A · Giải trí tự do</p>
+        <h1>Chậm lại,<br>nghe một<br><em>vòng đĩa.</em></h1>
+        <p class="lead">HoanVho Indie là góc giải trí nhỏ: đặt kim lên đĩa, nghe vài giai điệu, chơi một ván rồi đi tiếp với tâm trạng nhẹ hơn.</p>
+        <div class="actions">
+          <button class="btn" id="play">▶ Đặt kim</button>
+          <a class="btn btn--line" href="#choi">Chơi thử</a>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="turntable" id="turntable">
+          <div class="vinyl"><div class="vinyl__label"><b id="now">Sáng sớm</b><small>HoanVho Indie</small></div></div>
+          <div class="arm" aria-hidden="true"></div>
+        </div>
+        <ol class="tracks" aria-label="Danh sách bài">
+            <li><button data-track="0" aria-pressed="true"><span>A1</span><strong>Sáng sớm</strong><small>Chậm rãi, trong trẻo</small></button></li>
+            <li><button data-track="1" aria-pressed="false"><span>A2</span><strong>Chiều mưa</strong><small>Trầm và nhẹ</small></button></li>
+            <li><button data-track="2" aria-pressed="false"><span>A3</span><strong>Đạp xe</strong><small>Tươi, nhanh chân</small></button></li>
+            <li><button data-track="3" aria-pressed="false"><span>A4</span><strong>Đêm muộn</strong><small>Êm để nghỉ ngơi</small></button></li>
+        </ol>
+        <div class="timer">
+          <span>Hẹn giờ nghỉ</span>
+          <div role="group" aria-label="Số phút nghỉ">
+            <button data-minutes="5">5′</button>
+            <button data-minutes="15">15′</button>
+            <button data-minutes="30">30′</button>
+          </div>
+          <output id="countdown" aria-live="off">Chưa đặt</output>
+        </div>
+        <p class="hint" id="timer-note" aria-live="polite"></p>
+        <p class="hint">Giai điệu được tạo ngay trong trình duyệt. Nhớ bật âm thanh nhé.</p>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div><span>Âm nhạc</span><span>Phim ảnh</span><span>Trò chơi</span><span>Chuyện vui</span><span>Âm nhạc</span><span>Phim ảnh</span><span>Trò chơi</span><span>Chuyện vui</span><span>Âm nhạc</span><span>Phim ảnh</span><span>Trò chơi</span><span>Chuyện vui</span></div><div><span>Âm nhạc</span><span>Phim ảnh</span><span>Trò chơi</span><span>Chuyện vui</span><span>Âm nhạc</span><span>Phim ảnh</span><span>Trò chơi</span><span>Chuyện vui</span><span>Âm nhạc</span><span>Phim ảnh</span><span>Trò chơi</span><span>Chuyện vui</span></div></div>
+
+    <section class="section wrap" id="goi-y">
+      <div class="head">
+        <h2>Hôm nay <em>bạn thế nào?</em></h2>
+        <p>Chọn tâm trạng và thời gian rảnh, trang sẽ gợi ý một việc vừa sức kèm bản nhạc hợp.</p>
+      </div>
+      <div class="mood">
+        <form class="mood__form" id="mood-form">
+          <fieldset>
+            <legend>Tâm trạng</legend>
+            <label><input type="radio" name="mood" value="tired" checked><span>Hơi mệt</span></label>
+            <label><input type="radio" name="mood" value="bored"><span>Đang chán</span></label>
+            <label><input type="radio" name="mood" value="stressed"><span>Căng thẳng</span></label>
+            <label><input type="radio" name="mood" value="happy"><span>Đang vui</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Bạn rảnh bao lâu?</legend>
+            <label><input type="radio" name="time" value="0" checked><span>5 phút</span></label>
+            <label><input type="radio" name="time" value="1"><span>15 phút</span></label>
+            <label><input type="radio" name="time" value="2"><span>45 phút</span></label>
+          </fieldset>
+          <button class="btn" type="submit">Gợi ý cho tôi</button>
+        </form>
+        <div class="mood__result" aria-live="polite">
+          <p class="kicker" id="result-kind">Gợi ý của bạn</p>
+          <p class="mood__text" id="result-text">Chọn tâm trạng, thời gian rồi bấm “Gợi ý cho tôi”.</p>
+          <div class="actions" id="result-actions" hidden>
+            <button class="btn" id="result-play">▶ Nghe bản hợp tâm trạng</button>
+            <button class="btn btn--line" id="result-save">Lưu vào sổ tay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap notebook" id="so-tay">
+      <div class="head">
+        <h2>Sổ tay <em>giải trí</em></h2>
+        <p>Ghi lại phim muốn xem, bài muốn nghe, game muốn thử. Sổ được lưu trên máy của bạn.</p>
+      </div>
+      <form class="add" id="add-form">
+        <input name="text" required maxlength="120" placeholder="Ví dụ: xem lại phim hoạt hình hồi nhỏ" aria-label="Việc muốn thử">
+        <select name="type" aria-label="Loại">
+          <option>Phim</option>
+          <option>Nhạc</option>
+          <option>Game</option>
+          <option>Khác</option>
+        </select>
+        <button class="btn" type="submit">Thêm</button>
+      </form>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Lọc danh sách">
+          <button data-filter="all" aria-pressed="true">Tất cả</button>
+          <button data-filter="todo" aria-pressed="false">Chưa làm</button>
+          <button data-filter="done" aria-pressed="false">Đã xong</button>
+        </div>
+        <button class="btn btn--line" id="draw">🎲 Bốc thăm giúp tôi</button>
+      </div>
+      <p class="drawn" id="drawn" aria-live="polite"></p>
+      <ul class="list" id="list"></ul>
+      <p class="hint" id="summary" aria-live="polite"></p>
+    </section>
+
+    <section class="game" id="choi">
+      <div class="wrap game__grid">
+        <div>
+          <p class="kicker">Mặt B · Trò chơi</p>
+          <h2>Nhớ <em>giai điệu</em></h2>
+          <p>Xem và nghe chuỗi nốt, rồi bấm lại đúng thứ tự. Mỗi vòng thêm một nốt. Dùng chuột, chạm hoặc phím 1–4.</p>
+          <dl class="score">
+            <div><dt>Vòng</dt><dd id="round">0</dd></div>
+            <div><dt>Kỷ lục</dt><dd id="best">0</dd></div>
+          </dl>
+          <p class="status" id="status" aria-live="polite">Sẵn sàng chưa?</p>
+          <button class="btn" id="start">Bắt đầu</button>
+        </div>
+        <div class="pads" role="group" aria-label="Bàn nốt nhạc">
+          <button data-pad="0">Đô<kbd>1</kbd></button>
+          <button data-pad="1">Mi<kbd>2</kbd></button>
+          <button data-pad="2">Sol<kbd>3</kbd></button>
+          <button data-pad="3">Đố<kbd>4</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap about" id="ve">
+      <p class="kicker">Về trang</p>
+      <blockquote>“Giải trí không cần ồn ào. Một bài nhạc, một trò nhỏ, một nụ cười là đủ.”</blockquote>
+      <dl class="liner">
+        <div><dt>Tên trang</dt><dd>HoanVho Indie</dd></div>
+        <div><dt>Người phụ trách</dt><dd>Nguyễn Văn Trãi</dd></div>
+        <div><dt>Nội dung</dt><dd>Giải trí</dd></div>
+        <div><dt>Nơi thực hiện</dt><dd>Đại Lộc, Việt Nam</dd></div>
+      </dl>
+      <div class="faq">
+        <details><summary>Có cần đăng ký tài khoản không?</summary><p>Không. Mọi chức năng mở là dùng được ngay.</p></details>
+        <details><summary>Sao tôi không nghe thấy tiếng?</summary><p>Hãy kiểm tra âm lượng và chế độ im lặng của thiết bị, rồi bấm “Đặt kim” lần nữa.</p></details>
+        <details><summary>Sổ tay và kỷ lục được lưu ở đâu?</summary><p>Chỉ lưu trong trình duyệt trên thiết bị của bạn.</p></details>
+      </div>
+    </section>
+
+    <section class="section wrap" id="lien-he">
+      <div class="postcard">
+        <div class="postcard__info">
+          <h2>Gửi một <em>tấm bưu thiếp</em></h2>
+          <dl>
+            <dt>Người nhận</dt><dd>Nguyễn Văn Trãi</dd>
+            <dt>Email</dt><dd><a href="mailto:hoanvho13@gmail.com">hoanvho13@gmail.com</a> <button class="copy" data-copy="hoanvho13@gmail.com">Sao chép</button></dd>
+            <dt>Địa chỉ</dt><dd>Hòa Mỹ, Đại Nghĩa, Đại Lộc - 560000, Việt Nam (VN)</dd>
+          </dl>
+        </div>
+        <form id="contact-form" data-mail="hoanvho13@gmail.com">
+          <label>Tên của bạn<input name="name" required autocomplete="name"></label>
+          <label>Tiêu đề<input name="subject" required></label>
+          <label>Lời nhắn<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit">Soạn email</button>
+          <p class="hint">Nút này mở ứng dụng email trên máy bạn để gửi đi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__big">HoanVho Indie</p>
+      <div class="footer__row">
+        <address>Nguyễn Văn Trãi<br>Hòa Mỹ, Đại Nghĩa, Đại Lộc - 560000, Việt Nam (VN)<br><a href="mailto:hoanvho13@gmail.com">hoanvho13@gmail.com</a></address>
+        <nav aria-label="Pháp lý">
+          <a href="privacy.html">Chính sách bảo mật</a>
+          <a href="terms.html">Điều khoản sử dụng</a>
+          <a href="#top">Lên đầu trang ↑</a>
+        </nav>
+      </div>
+      <p class="footer__copy">© <span id="year">2026</span> HoanVho Indie</p>
+    </div>
+  </footer>
+</body>
+</html>
